@@ -4,6 +4,7 @@ import { createServer } from 'node:http'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
 import express from 'express'
+import morgan from 'morgan'
 import sqlite3 from 'sqlite3'
 
 const DB_PATH = join(import.meta.dirname, 'my.db')
@@ -13,6 +14,7 @@ const HTTP_PORT = 8039
 const delay = promisify(setTimeout)
 
 const app = express()
+app.use(morgan('dev'))
 
 const myDB = new sqlite3.Database(DB_PATH)
 const sql3 = {

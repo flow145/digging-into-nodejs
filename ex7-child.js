@@ -1,0 +1,20 @@
+const HTTP_PORT = 8039
+
+main().catch(() => 1)
+
+async function main() {
+	try {
+		const response = await fetch(`http://localhost:${HTTP_PORT}/get-records`)
+		if (response?.ok) {
+      const records = await response.json()
+			if (records && records.length > 0) {
+				process.exitCode = 0
+				return
+			}
+		}
+	} catch (err) {
+		console.error(err)
+	}
+
+	process.exitCode = 1
+}

@@ -22,6 +22,7 @@
     "express": "^5.2.1",
     "get-stdin": "^10.0.0",
     "minimist": "^1.2.8",
+    "morgan": "^1.10.1",
     "node-static-alias": "^1.1.2",
     "sqlite3": "^6.0.1"
   },
